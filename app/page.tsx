@@ -63,7 +63,7 @@ function Collection() {
         <div className="product">
           <Gallery />
           <article>
-            <h3>SIGMA Golden Black Tea<br />(BP1 - 400g)</h3>
+            <h3>SIGMA Golden Black Tea <span>BP1 · 400g</span></h3>
             <p>Perfectly strong tea — rich, bold &amp; full-bodied</p>
             <dl>
               <div><dt>Aroma</dt><dd>Malty with a hint of honey</dd></div>
@@ -145,7 +145,7 @@ export default function Home() {
             <Image src={logo} className="logo" alt="Sigma Pure Ceylon Tea" unoptimized />
           </a>
           <Navigation />
-          <WhatsApp>WhatsApp<span> Connect</span></WhatsApp>
+          <WhatsApp><span className="contact-label">WhatsApp</span><span> Connect</span></WhatsApp>
         </div>
       </header>
       <main>
