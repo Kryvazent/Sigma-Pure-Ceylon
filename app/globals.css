@@ -374,11 +374,9 @@ footer h3 { color: white; margin-bottom: .6rem; }
   .columns > :last-child { border: none; padding: 0; }
 }
 @container (width < 46rem) {
-  main > section, #contact {
+  main > section[class], #contact {
     box-sizing: border-box;
-    block-size: calc(100svh - var(--nav-height));
-    min-block-size: 0;
-    overflow-y: auto;
+    min-block-size: calc(100svh - var(--nav-height));
   }
   .collection, .guide, #contact {
     display: flex;
