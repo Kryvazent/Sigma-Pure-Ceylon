@@ -63,13 +63,24 @@ function Collection() {
         <div className="product">
           <Gallery />
           <article>
-            <h3>SIGMA Golden Black Tea <span>BP1 · 400g</span></h3>
-            <p>Perfectly strong tea — rich, bold &amp; full-bodied</p>
-            <dl>
-              <div><dt>Aroma</dt><dd>Malty with a hint of honey</dd></div>
-              <div><dt>Strength</dt><dd>Strong</dd></div>
-              <div><dt>Origin</dt><dd>Nuwara Eliya &amp; Kandy Highlands</dd></div>
-            </dl>
+            <div id="product-details-0">
+              <h3>SIGMA Golden Black Tea <span>BP1 · 400g</span></h3>
+              <p>Perfectly strong tea — rich, bold &amp; full-bodied</p>
+              <dl>
+                <div><dt>Aroma</dt><dd>Malty with a hint of honey</dd></div>
+                <div><dt>Strength</dt><dd>Strong</dd></div>
+                <div><dt>Origin</dt><dd>Nuwara Eliya &amp; Kandy Highlands</dd></div>
+              </dl>
+            </div>
+            <div id="product-details-1">
+              <h3>Golden Black Tea Leaves <span>Loose leaf · BP1</span></h3>
+              <p>For a bold cup, give the leaves room to open in a teapot or infuser.</p>
+              <dl>
+                <div><dt>Measure</dt><dd>1 teaspoon per cup</dd></div>
+                <div><dt>Water</dt><dd>Freshly boiled</dd></div>
+                <div><dt>Steep</dt><dd>3–5 minutes, then strain</dd></div>
+              </dl>
+            </div>
             <p className="price"><strong>Rs. 1,450</strong> / 400g Pack</p>
             <WhatsApp message={order}>Order via WhatsApp</WhatsApp>
           </article>

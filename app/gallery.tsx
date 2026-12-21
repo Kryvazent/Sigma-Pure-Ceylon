@@ -1,7 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { useState } from "react";
 import pack from "../public/golden-black.webp";
 import leaves from "../public/loose-leaf.webp";
 
@@ -11,21 +8,23 @@ const views = [
 ];
 
 export default function Gallery() {
-  const [selected, setSelected] = useState(0);
-  const view = views[selected];
-
   return (
     <div className="gallery">
-      <div className="thumbnails" role="group" aria-label="Product views">
+      <div className="thumbnails" role="radiogroup" aria-label="Product views">
         {views.map(({label, src}, i) => (
-          <button key={label} aria-pressed={selected === i} onClick={() => setSelected(i)}>
+          <label key={label}>
+            <input className="sr-only" type="radio" name="product-view"
+              value={label} defaultChecked={i === 0} aria-controls={`product-view-${i} product-details-${i}`} />
             <Image src={src} alt="" sizes="75px" />
             {label}
-          </button>
+          </label>
         ))}
       </div>
-      <div className="featured" aria-live="polite">
-        <Image key={view.label} src={view.src} alt={view.alt} sizes="(max-width: 740px) 62vw, 340px" />
+      <div className="featured">
+        {views.map((view, i) => (
+          <Image key={view.label} id={`product-view-${i}`} src={view.src} alt={view.alt}
+            sizes="(max-width: 740px) 62vw, 340px" />
+        ))}
       </div>
     </div>
   );
