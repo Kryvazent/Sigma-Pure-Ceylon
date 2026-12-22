@@ -1,5 +1,11 @@
 # Sigma artwork
 
+## Responsive estate hero
+
+The built-in image generator produced [the desktop hero](../public/estate-hero.webp). [The mobile hero](../public/estate-hero-mobile.webp) is a closer crop of the same photograph.
+
+Photograph a quiet Ceylon tea estate at first light, widescreen 16:9 editorial still life for Sigma. Use the supplied pouch as the packaging reference. Place the emerald Sigma Golden Black Tea pouch and a delicate clear cup of amber tea together around 72% across the frame on a clean, warm limestone tasting ledge. The pouch is 48% of the image height, with comfortable space above and below. Retain the reference lettering and gold leaves. Left half is pale warm mist over subtle rolling hills with softly fading contours, airy and uncluttered enough for dark website copy. A few distinctive sweeping contour rows of tea plants at middle distance on the right. Gentle side lighting, natural muted greens, a little tactile grain, elegant restrained colors. No loose piles, spoons, extra props, foreground branches, banners, headlines or watermark. Real premium product photography.
+
 The built-in image generation tool produced the hero and the product sheet. The site uses WebP exports. Packaging is illustrative.
 
 ## Hero

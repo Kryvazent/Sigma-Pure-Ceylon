@@ -1,6 +1,8 @@
 import Image from "next/image";
 import logo from "../public/sigma.webp";
 import highlands from "../public/highlands.webp";
+import estateHero from "../public/estate-hero.webp";
+import estateHeroMobile from "../public/estate-hero-mobile.webp";
 import ritual from "../public/daily-ritual.webp";
 import brewing from "../public/brewing.webp";
 import Navigation from "./navigation";
@@ -35,7 +37,10 @@ function WhatsApp({ children, message = inquiry, className = "" }: {
 function Hero() {
   return (
     <section className="hero" aria-labelledby="title">
-      <Image className="landscape" src={highlands} alt="" preload unoptimized />
+      <picture className="landscape">
+        <source media="(max-width: 46rem), (orientation: portrait)" srcSet={estateHeroMobile.src} />
+        <Image src={estateHero} alt="" unoptimized loading="eager" fetchPriority="high" />
+      </picture>
       <div className="inner">
         <h1 id="title">Pure Ceylon Tea,
           <svg className="sprig" viewBox="0 0 64 70" aria-hidden="true">
@@ -120,17 +125,49 @@ function TeaGuide() {
 }
 
 function Contact() {
+  const facebook = process.env.FACEBOOK_PROFILE_URL || "https://web.facebook.com/p/SIGMA-TEA-61559954895054/";
+  const instagram = process.env.INSTAGRAM_PROFILE_URL;
+  const channels = [
+    { name: "WhatsApp", image: ritual, icon: <WhatsAppIcon />, action: phone ? "Message Sigma" : "Share an enquiry", href: `https://wa.me/${phone}?text=${encodeURIComponent(inquiry)}` },
+    { name: "Instagram", image: brewing, icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    ), action: instagram ? "Visit our profile" : "Explore #CeylonTea", href: instagram || "https://www.instagram.com/explore/tags/ceylontea/" },
+    { name: "Facebook", image: highlands, icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M14 22v-9h3l.5-3.5H14V7.3c0-1 .3-1.7 1.8-1.7H18V2.4c-.7-.1-1.7-.2-2.8-.2-3 0-5 1.8-5 5.2v2.1H7V13h3.2v9z" />
+      </svg>
+    ), action: "Visit our page", href: facebook },
+  ];
   return (
-    <footer id="contact">
-      <div className="inner">
-        <div className="quick-order">
-          <WhatsAppIcon />
-          <div>
-            <h3>Quick Order via WhatsApp</h3>
-            <p>Chat with us to place an order or ask about bulk packages.</p>
-          </div>
-          <WhatsApp>Chat Now on WhatsApp</WhatsApp>
+    <section id="contact" className="social-contact" aria-labelledby="contact-title">
+      <div className="inner social-layout">
+        <div className="social-intro">
+          <p className="eyebrow">Contact</p>
+          <h2 id="contact-title">Connect with Sigma</h2>
+          <p>Ask about our teas, delivery or bulk orders.</p>
+          {phone && <a href={`tel:+${phone}`}>+{phone}</a>}
         </div>
+        <div className="social-links">
+          {channels.map(channel => (
+            <a key={channel.name} href={channel.href} target="_blank" rel="noopener noreferrer">
+              <Image src={channel.image} alt="" sizes="112px" />
+              <strong><i className={`platform-icon ${channel.name.toLowerCase()}`}>{channel.icon}</i>{channel.name}</strong>
+              <span>{channel.action} <span aria-hidden="true">↗</span></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer>
+      <div className="inner">
         <div className="columns">
           <div><h3>Company</h3><a href="#home">Home</a><a href="#story">Our Story</a></div>
           <div><h3>Products</h3><a href="#products">Golden Black Tea</a><a href="#products">Loose Leaf</a></div>
@@ -142,7 +179,6 @@ function Contact() {
         </div>
         <p className="copyright">© {new Date().getFullYear()} Sigma Pure Ceylon Tea. All rights reserved.</p>
       </div>
-      <WhatsApp className="bubble"><span className="sr-only">Contact Sigma on WhatsApp</span></WhatsApp>
     </footer>
   );
 }
@@ -174,7 +210,10 @@ export default function Home() {
         </section>
         <TeaGuide />
       </main>
-      <Contact />
+      <div className="contact-footer">
+        <Contact />
+        <Footer />
+      </div>
     </div>
   );
 }
