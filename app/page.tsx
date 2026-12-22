@@ -1,11 +1,12 @@
 import Image from "next/image";
-import logo from "../public/sigma.webp";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { money, teas } from "./catalogue";
 import highlands from "../public/highlands.webp";
-import estateHero from "../public/estate-hero.webp";
-import estateHeroMobile from "../public/estate-hero-mobile.webp";
+import cup from "../public/ceylon-cup.webp";
 import ritual from "../public/daily-ritual.webp";
 import brewing from "../public/brewing.webp";
-import Navigation from "./navigation";
+
 import Gallery from "./gallery";
 
 const phone = process.env.WHATSAPP_NUMBER?.replace(/\D/g, "") ?? "";
@@ -27,9 +28,9 @@ function WhatsApp({ children, message = inquiry, className = "" }: {
   className?: string;
 }) {
   return (
-    <a className={`button whatsapp ${className}`} target="_blank" rel="noopener noreferrer"
+    <a className={`whatsapp ${className}`} target="_blank" rel="noopener noreferrer"
       href={`https://wa.me/${phone}?text=${encodeURIComponent(message)}`}>
-      <WhatsAppIcon />{children}
+      <WhatsAppIcon /><span>{children}</span>
     </a>
   );
 }
@@ -37,23 +38,23 @@ function WhatsApp({ children, message = inquiry, className = "" }: {
 function Hero() {
   return (
     <section className="hero" aria-labelledby="title">
-      <picture className="landscape">
-        <source media="(max-width: 46rem), (orientation: portrait)" srcSet={estateHeroMobile.src} />
-        <Image src={estateHero} alt="" unoptimized loading="eager" fetchPriority="high" />
-      </picture>
-      <div className="inner">
-        <h1 id="title">Pure Ceylon Tea,
+      <div className="inner split">
+        <div>
+        <h1 id="title">Pure Ceylon tea<br />from Sri Lanka’s<br /><span>highlands</span>
           <svg className="sprig" viewBox="0 0 64 70" aria-hidden="true">
             <path d="M13 68Q26 36 50 19M23 48Q22 35 16 26M20 55Q27 48 39 49" fill="none" stroke="currentColor" strokeWidth="2"/>
             <path fill="currentColor" d="M21 43Q6 35 10 3Q32 19 23 41Q20 21 13 9Q20 27 21 43M32 35Q34 17 59 12Q48 31 34 36L53 17Z M24 52Q36 32 64 49Q47 59 26 53Q42 48 58 49Q44 45 24 52"/>
           </svg>
-          <br />Crafted from the<br />Highlands
+
         </h1>
-        <p>Experience authentic, hand-picked tea from Sri Lanka’s finest misty estates, naturally rich in flavor and aroma.</p>
+        <p>Hand-picked in the hills of Nuwara Eliya and Kandy, our Golden Black Tea brews a rich, malty cup with a hint of honey.</p>
         <div className="actions">
-          <a className="button explore" href="#products">Explore Collection</a>
-          <WhatsApp className="light" message={order}>Order on WhatsApp</WhatsApp>
+          <Link className="button" href="/shop">Shop our teas <ArrowRight size={18} /></Link>
+          <a className="text-link" href="#products">Explore Golden Black</a>
         </div>
+        </div>
+        <Image className="cup" src={cup} sizes="(max-width: 760px) 90vw, 48vw" alt="Amber Ceylon tea with fresh tea leaves and a scoop of black tea" fetchPriority="high" loading="eager" />
+
       </div>
     </section>
   );
@@ -64,13 +65,13 @@ function Collection() {
     <section className="collection" id="products" aria-labelledby="collection-heading">
       <div className="inner">
         <p className="eyebrow">Fresh from the estate</p>
-        <h2 id="collection-heading">Our Signature Collection</h2>
+        <h2 id="collection-heading">Our signature collection</h2>
         <div className="product">
           <Gallery />
           <article>
             <div id="product-details-0">
               <h3>SIGMA Golden Black Tea <span>BP1 · 400g</span></h3>
-              <p>Perfectly strong tea — rich, bold &amp; full-bodied</p>
+              <p>A bold, full-bodied breakfast tea.</p>
               <dl>
                 <div><dt>Aroma</dt><dd>Malty with a hint of honey</dd></div>
                 <div><dt>Strength</dt><dd>Strong</dd></div>
@@ -79,15 +80,18 @@ function Collection() {
             </div>
             <div id="product-details-1">
               <h3>Golden Black Tea Leaves <span>Loose leaf · BP1</span></h3>
-              <p>For a bold cup, give the leaves room to open in a teapot or infuser.</p>
+              <p>Let the leaves open in a pot or infuser.</p>
               <dl>
                 <div><dt>Measure</dt><dd>1 teaspoon per cup</dd></div>
                 <div><dt>Water</dt><dd>Freshly boiled</dd></div>
                 <div><dt>Steep</dt><dd>3–5 minutes, then strain</dd></div>
               </dl>
             </div>
-            <p className="price"><strong>Rs. 1,450</strong> / 400g Pack</p>
-            <WhatsApp message={order}>Order via WhatsApp</WhatsApp>
+            <p className="price"><strong>{money(teas[0].price)}</strong> <span>per 400 g pack</span></p>
+            <div className="actions">
+              <Link className="button" href="/shop">Shop all teas <ArrowRight size={18} /></Link>
+              <WhatsApp message={order}>{phone ? "Order on WhatsApp" : "Share on WhatsApp"}</WhatsApp>
+            </div>
           </article>
         </div>
       </div>
@@ -107,9 +111,9 @@ function TeaGuide() {
   return (
     <section id="guide" className="guide" aria-labelledby="guide-heading">
       <div className="inner">
-        <p className="eyebrow">Tea guide — Know your tea</p>
-        <h2 id="guide-heading">Know Your Tea</h2>
-        <p>The Art &amp; Science of Brewing</p>
+        <p className="eyebrow">Tea guide</p>
+        <h2 id="guide-heading">From leaf to cup</h2>
+
         <div className="tips">
           <Image src={brewing} alt="A glass of black tea alongside fresh tea leaves" unoptimized />
           {guide.map(([title, description], index) => (
@@ -164,56 +168,23 @@ function Contact() {
   );
 }
 
-function Footer() {
-  return (
-    <footer>
-      <div className="inner">
-        <div className="columns">
-          <div><h3>Company</h3><a href="#home">Home</a><a href="#story">Our Story</a></div>
-          <div><h3>Products</h3><a href="#products">Golden Black Tea</a><a href="#products">Loose Leaf</a></div>
-          <div><h3>Resources</h3><a href="#guide">Tea Guide</a><a href="#guide">Brewing Tips</a></div>
-          <div><h3>Sigma Pure Ceylon Tea</h3><p>Sri Lanka</p>
-            {phone && <a href={`tel:+${phone}`}>+{phone}</a>}
-            <a href="#home">Back to top ↑</a>
-          </div>
-        </div>
-        <p className="copyright">© {new Date().getFullYear()} Sigma Pure Ceylon Tea. All rights reserved.</p>
-      </div>
-    </footer>
-  );
-}
-
 export default function Home() {
   return (
-    <div id="home">
-      <header>
-        <div className="inner">
-          <a href="#home" aria-label="Sigma Pure Ceylon Tea home">
-            <Image src={logo} className="logo" alt="Sigma Pure Ceylon Tea" unoptimized />
-          </a>
-          <Navigation />
-          <WhatsApp><span className="contact-label">WhatsApp</span><span> Connect</span></WhatsApp>
-        </div>
-      </header>
-      <main>
+      <main id="home">
         <Hero />
         <Collection />
         <section className="story" id="story" aria-labelledby="story-heading">
           <Image src={ritual} unoptimized alt="Two mugs of Sigma tea on a sunlit table" />
           <div>
-            <p className="eyebrow">A legacy of pure taste</p>
-            <h2 id="story-heading">Our Daily Ritual</h2>
+            <p className="eyebrow">Our story</p>
+            <h2 id="story-heading">A daily ritual in the hills</h2>
             <p>In the cool hills of Sri Lanka, the day starts with the picking of tender tea leaves. Our Golden Black Tea brings the rich aroma of those hills to your table.</p>
             <p>We like ours strong, with just enough time for a second cup. Put the kettle on, warm the pot and share a little of our daily ritual.</p>
             <strong><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 7h14v7a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 8h2a3 3 0 0 1 0 6h-2M7 1v3m6-3v3"/></svg>100% Pure Ceylon Tea</strong>
           </div>
         </section>
         <TeaGuide />
-      </main>
-      <div className="contact-footer">
         <Contact />
-        <Footer />
-      </div>
-    </div>
+      </main>
   );
 }

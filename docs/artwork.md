@@ -23,3 +23,19 @@ Use case: product-mockup. Create a clean e-commerce two-object product photograp
 ## Provided artwork
 
 The logo comes from the supplied WhatsApp image. The two mugs, overhead cup, wood grain and botanical drawings are regions of the supplied page mockup.
+
+## Botanical shop
+
+[Contact background](../public/contact-glass.webp) generated with built-in ImageGen.
+
+Wide landscape 16:9 abstract wallpaper for a botanical tea brand's contact section, no typography. Inspired by a macro photograph of smooth liquid emerald glass. A broad luminous polished translucent emerald green leaf-like ribbon arcs up from the bottom left corner tapering to a fine twisted glass point along the far left edge. A second delicate elongated refractive curved blade of clear glass with fine chrome-like white specular highlights sweeps in around the upper right corner. Fresh green, jade and aquamarine refractions. Very minimalist and smooth, luxurious photorealistic glass caustics. Keep the entire central 75 percent of the image a clean very pale mint green softly lit field with abundant uninterrupted negative space for text. Concentrate saturated shapes and crisp specular highlights at the extreme periphery. No text, no UI, no graphics or logos, no bubbles, no clutter, no literal objects.
+
+Generated with built-in ImageGen and exported to WebP.
+
+[Home page cup](../public/ceylon-cup.webp)
+
+Square hero product photograph, isolated on pure white seamless studio floor. An exquisite clear glass teacup brimming with luminous deep amber black tea, transparent glass loop handle on right and glass saucer, seen at a slightly elevated three quarter angle. A lush fresh sprig of vivid glossy serrated Ceylon tea leaves rising diagonally tall behind the cup on the right with pale lime new leaf tips, a small delicate white tea flower with yellow stamens among them. In front left a small wooden scoop overflowing with dark fine loose black tea spilling a little toward viewer, one leaf on floor. A single tiny blue butterfly in flight just above cup to left. Tight cohesive still life with realistic contact shadows and warm refraction, art directed premium botanical advertising, photorealistic, exquisite leaf veins, morning sun from left. Center entire arrangement with thin generous white margin on every edge. No text, logo, steam, horizon, border, packaging or scenery.
+
+[Sample catalogue](../public/teas/) exported in row order, one file per product ID.
+
+A single precise photographic product contact sheet for an artisanal tea shop. Landscape 4:3 canvas, EXACTLY FOUR COLUMNS by THREE ROWS, 12 separate equally spaced identical ivory shallow ceramic tasting bowls photographed directly overhead, each perfectly centered in its square cell occupying 68 percent width, all on pure seamless pale gray-white background with soft natural shadows, no grid lines. Each bowl holds a different DRY loose tea blend with carefully differentiated textures and colors. Row one: finely cut black tea, long wiry black leaves with golden tips, dark tea with cinnamon bark pieces, dark tea with orange peel. Row two: rolled forest green tea, pale green tea with white jasmine blossoms, green tea with mint leaves, green tea with lemon peel. Row three: white silver needles, white tea with rose petals, red hibiscus petals, yellow chamomile flowers. Premium natural macro food photography. No text, no labels, no props, no cropping, absolutely regular 4 by 3 spacing.

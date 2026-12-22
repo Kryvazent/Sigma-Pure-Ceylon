@@ -2,28 +2,53 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { Menu, X, ShoppingBag } from "lucide-react";
+import Link from "next/link";
+import Image from "next/image";
+import logo from "../public/sigma.webp";
+import { usePathname } from "next/navigation";
+import { useBasket } from "./basket";
+
 const sections = [
   ["home", "Home"],
-  ["products", "Products"],
+  ["shop", "Shop"],
   ["story", "Our Story"],
   ["guide", "Tea Guide"],
   ["contact", "Contact"],
 ];
 
 export default function Navigation() {
+  const path = usePathname();
+  const { count, ready } = useBasket();
+  const badge = useRef<HTMLSpanElement>(null);
+  const previousCount = useRef<number | null>(null);
+  useEffect(() => {
+    if (!ready) return;
+    const previous = previousCount.current;
+    previousCount.current = count;
+    const element = badge.current;
+    if (!element || previous === null || previous === count ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const curve = getComputedStyle(element).getPropertyValue("--settle").trim();
+    const animation = element.animate(
+      [{ transform: `translateY(${count > previous ? 4 : -4}px) scale(.8)` }, { transform: "none" }],
+      { duration: 333, easing: CSS.supports("animation-timing-function", curve) ? curve : "ease-out" },
+    );
+    return () => animation.cancel();
+  }, [count, ready]);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
   const toggle = useRef<HTMLButtonElement>(null);
   const progress = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const targets = sections.map(([id]) => document.getElementById(id)!);
+    const targets = document.querySelectorAll("main > section[id]");
     function update() {
       const distance = document.documentElement.scrollHeight - window.innerHeight;
       const fraction = distance > 0 ? window.scrollY / distance : 0;
       progress.current?.style.setProperty("--progress", String(Math.max(0, Math.min(1, fraction))));
       const atEnd = window.scrollY >= distance - 2;
-      const current = targets.filter(el => el.getBoundingClientRect().top <= window.innerHeight * 0.35).pop();
+      const current = Array.from(targets).filter(el => el.getBoundingClientRect().top <= window.innerHeight * 0.35).pop();
       setActive(window.scrollY < 2 ? "home" : atEnd ? "contact" : current?.id ?? "home");
     }
     update();
@@ -36,7 +61,7 @@ export default function Navigation() {
       window.removeEventListener("resize", update);
       resize.disconnect();
     };
-  }, []);
+  }, [path]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(entries => {
@@ -50,9 +75,12 @@ export default function Navigation() {
       ".collection h2, .gallery, .product article, .story > *, .guide h2, .tips img, .tip, .social-intro, .social-links a"
     ).forEach(item => observer.observe(item));
     return () => observer.disconnect();
-  }, []);
+  }, [path]);
 
   return (
+    <header>
+    <div className="inner">
+    <Link href="/" aria-label="Sigma home"><Image src={logo} className="logo" alt="Sigma Pure Ceylon Tea" unoptimized /></Link>
     <nav aria-label="Main" onBlur={event => {
       if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
     }} onKeyDown={event => {
@@ -64,16 +92,22 @@ export default function Navigation() {
       <span ref={progress} className="scroll-progress" aria-hidden="true" />
       <button ref={toggle} aria-label={open ? "Close menu" : "Open menu"}
         aria-controls="links" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
-          <path d={open ? "M5 5l14 14M19 5L5 19" : "M2 5h20M2 12h20M2 19h20"} stroke="currentColor" strokeWidth="2" />
-        </svg>
+        {open ? <X /> : <Menu />}
       </button>
       <div id="links" className={open ? "expanded" : ""}>
         {sections.map(([id, title]) => (
-          <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}
+          <a key={id} href={id === "shop" ? "/shop" : "/#" + id}
+            aria-current={(path === "/" ? (active === "products" ? "shop" : active) === id : path === "/" + id) ? "location" : undefined}
             onClick={() => setOpen(false)}>{title}</a>
         ))}
       </div>
     </nav>
+    <Link href="/cart" className="cart-link" aria-current={path === "/cart" ? "page" : undefined}
+      aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}>
+      <ShoppingBag size={20} strokeWidth={1.75} /> Cart
+      <span ref={badge} aria-live="polite" data-empty={!count}>{count}</span>
+    </Link>
+    </div>
+    </header>
   );
 }
