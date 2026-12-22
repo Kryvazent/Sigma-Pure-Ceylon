@@ -534,3 +534,81 @@ footer h3 { color: white; margin-bottom: .6rem; }
   :root { scroll-behavior: auto; }
   .button { transition: none; }
 }
+
+/* Botanical editorial theme: open whitespace, fresh greens and quiet cards. */
+:root {
+  --forest: #173d2a;
+  --paper: #fbfdf9;
+  --leaf: #4fbe59;
+  --sage: #e9f4ec;
+}
+body { background: #fff; }
+header { box-shadow: 0 1px 0 #173d2a12; }
+.hero {
+  min-height: calc(100svh - var(--nav-height));
+  background: #f7fbf7;
+}
+.landscape img { object-position: center; }
+.hero::before {
+  background: radial-gradient(ellipse 38% 70% at 26% 45%, #fffffffa 15%, #ffffffd9 58%, transparent 92%);
+}
+.hero .inner { max-width: 38rem; justify-self: start; }
+.hero h1 { color: #18251e; }
+.button { border-radius: 999px; background: var(--leaf); box-shadow: none; }
+.button:hover { box-shadow: 0 8px 20px #4fbe5935; }
+.explore { background: #4fbe59; }
+.light { border-color: #cce2d1; background: #fff; }
+.collection, .guide { background-color: #fff; }
+.collection { background-image: none; }
+.collection::before, .collection::after { opacity: .22; }
+.collection > .inner, .guide > .inner { max-width: 74rem; }
+.collection h2, .guide h2 { color: #18251e; }
+.product { margin-top: clamp(2rem, 6vw, 5rem); }
+.product article, .tip { border: 1px solid #e7efe7; border-radius: 1.25rem; box-shadow: 0 12px 32px #173d2a0d; }
+.story { background: #f8fbf8; }
+.story div { max-width: 42rem; }
+.story strong { color: #2d6538; background: #e8f5e9; border-radius: 999px; }
+.guide { background: #fff; }
+.tips { margin-top: clamp(2rem, 6vw, 5rem); }
+.tip { background: #fff; }
+.social-contact { background: #173d2a; }
+.social-links a { transition: transform .2s ease; }
+.social-links a:hover { transform: translateY(-4px); }
+footer { background: #f3f8f4; color: #48604f; border-top: 0; }
+footer h3 { color: #173d2a; }
+.columns { border-bottom-color: #dbe9dd; }
+.columns > :last-child { border-left-color: #dbe9dd; }
+
+/* Reference-inspired typography and balanced botanical composition. */
+h1, h2 { font-family: "Roboto Variable", Arial, sans-serif; font-weight: 700; letter-spacing: -.035em; }
+.eyebrow { color: #367b42; }
+.inner { max-width: 76rem; }
+.hero .inner { max-width: 76rem; justify-self: stretch; }
+.hero h1 { max-width: 13em; }
+.hero p { max-width: 26rem; color: #526258; }
+.sprig { color: #58a744; }
+.button { background: #287c38; border-radius: .65rem; }
+.button.light { background: white; color: #245b30; }
+.collection::before, .collection::after { display: none; }
+.product article { box-shadow: none; border: 0; background: transparent; }
+.gallery { background: #eff6ef; padding: 1.5rem; border-radius: 45% 55% 42% 58% / 50% 40% 60% 50%; }
+.story { padding: clamp(2rem, 5vw, 5rem) var(--gutter); gap: clamp(1rem, 4vw, 4rem); background: white; }
+.story > img { max-height: 30rem; aspect-ratio: 1.15; border-radius: 42% 58% 53% 47% / 42% 45% 55% 58%; }
+.story p:not(.eyebrow), .tip p { color: #526258; }
+.tip { border: 0; box-shadow: none; }
+.tip span { color: #367b42; }
+.social-contact { border-radius: 2rem 2rem 0 0; }
+@media (max-width: 46rem), (orientation: portrait) {
+  .hero { background: #fafcf8; }
+  .hero .inner { max-width: 36rem; }
+  .hero h1 { margin-inline: auto; }
+  .hero p { max-width: 26rem; }
+  .landscape { height: clamp(16rem, 42svh, 28rem); }
+  .landscape img { object-position: right center; }
+}
+@media (max-width: 46rem) {
+  .story { grid-template-rows: auto auto; }
+  .story > img { max-height: 22rem; }
+  .story div { padding-inline: 0; }
+  .gallery { padding: .75rem; }
+}

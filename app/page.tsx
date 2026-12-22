@@ -1,8 +1,7 @@
 import Image from "next/image";
 import logo from "../public/sigma.webp";
 import highlands from "../public/highlands.webp";
-import estateHero from "../public/estate-hero.webp";
-import estateHeroMobile from "../public/estate-hero-mobile.webp";
+import teaBotanicalHero from "../public/tea-botanical-hero.png";
 import ritual from "../public/daily-ritual.webp";
 import brewing from "../public/brewing.webp";
 import Navigation from "./navigation";
@@ -38,8 +37,8 @@ function Hero() {
   return (
     <section className="hero" aria-labelledby="title">
       <picture className="landscape">
-        <source media="(max-width: 46rem), (orientation: portrait)" srcSet={estateHeroMobile.src} />
-        <Image src={estateHero} alt="" unoptimized loading="eager" fetchPriority="high" />
+        <source media="(max-width: 46rem), (orientation: portrait)" srcSet={teaBotanicalHero.src} />
+        <Image src={teaBotanicalHero} alt="" unoptimized loading="eager" fetchPriority="high" />
       </picture>
       <div className="inner">
         <h1 id="title">Pure Ceylon Tea,
