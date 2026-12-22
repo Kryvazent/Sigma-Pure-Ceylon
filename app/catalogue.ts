@@ -26,13 +26,3 @@ const format = new Intl.NumberFormat("en-LK");
 export const money = (value: number) => "LKR " + format.format(value);
 export type Line = Tea & { quantity: number };
 export const total = (lines: Line[]) => lines.reduce((sum, line) => sum + line.quantity * line.price, 0);
-export type Receipt = {
-  reference: string;
-  date: string;
-  name: string;
-  phone: string;
-  address: string;
-  note: string;
-  lines: Line[];
-};
-export const receiptKey = "sigma.receipt.v1";

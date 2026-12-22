@@ -1,6 +1,6 @@
 # Sigma Pure Ceylon Tea
 
-A responsive single-page Next.js storefront built with the App Router, TypeScript and local fonts.
+A responsive Next.js tea storefront built with the App Router, TypeScript and local fonts.
 
 ## Local development
 
@@ -8,9 +8,9 @@ Use Node.js 22 and npm. Run `npm ci` and `npm run dev`, then open [the local sit
 
 ## Orders
 
-Copy `.env.example` to `.env.local` and set `WHATSAPP_NUMBER` to the business number including the country code, digits only. Restart the development server or rebuild for production. The number is public and appears in the WhatsApp links and footer.
+Copy `.env.example` to `.env.local` and replace the `WHATSAPP_NUMBER` example with the verified business number including its country code. Set the same variable in the hosting environment and rebuild. The number is public in the WhatsApp links and contact section.
 
-With the number unset, WhatsApp opens a prefilled message for the visitor to share with a contact. Sending an inquiry happens in WhatsApp. This site does not collect payments or store orders.
+The cart opens a WhatsApp draft with product names, pack sizes, quantities, line estimates and the estimated subtotal. With the example or an empty number, visitors choose the recipient in WhatsApp. The cart stays in the browser. Prices and delivery are confirmed in chat. The site does not accept orders, generate receipts or collect payments.
 
 ## Before launch
 

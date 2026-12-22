@@ -15,7 +15,7 @@ export default function Shop() {
 
   return <main className="inner store">
     <h1>Tea collection</h1>
-    <p>Sample range · Explore the teas and try checkout with illustrative prices.</p>
+    <p>Sample range and prices. Confirm availability and delivery on WhatsApp.</p>
     <div className="filters" role="group" aria-label="Tea category">
       {categories.map(label => <button key={label} aria-pressed={category === label}
         onClick={() => setCategory(label)}>{label}</button>)}
@@ -27,9 +27,11 @@ export default function Shop() {
           <div className="tea-image">
             <Image src={"/teas/" + tea.id + ".webp"} alt={"A bowl of " + tea.name} width={350} height={350} unoptimized />
           </div>
-          <small>{tea.category} · {tea.grams} g</small>
-          <h2>{tea.name}</h2>
-          <p>{tea.note}</p>
+          <div className="tea-details">
+            <small>{tea.category} · {tea.grams} g</small>
+            <h2>{tea.name}</h2>
+            <p>{tea.note}</p>
+          </div>
           <div className="buy">
             <strong>{money(tea.price)}</strong>
             <Quantity line={line ?? { ...tea, quantity: 0 }} />

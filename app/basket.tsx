@@ -10,7 +10,6 @@ const Basket = createContext<{
   lines: Line[];
   count: number;
   change: (id: string, delta: number) => void;
-  clear: () => void;
 } | null>(null);
 
 export function useBasket() {
@@ -58,7 +57,7 @@ export function BasketProvider({ children }: { children: ReactNode }) {
 
   const lines = teas.filter(tea => items?.[tea.id]).map(tea => ({ ...tea, quantity: items![tea.id] }));
   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
-  return <Basket.Provider value={{ ready: !!items, lines, count, change, clear: () => save({}) }}>
+  return <Basket.Provider value={{ ready: !!items, lines, count, change }}>
     {children}
   </Basket.Provider>;
 }

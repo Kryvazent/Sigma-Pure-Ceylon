@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { useBasket } from "./basket";
-import { type Line, money, total } from "./catalogue";
+import { type Line, money } from "./catalogue";
 
 export function Quantity({ line }: { line: Line }) {
   const { change, ready } = useBasket();
@@ -39,15 +39,15 @@ export function Quantity({ line }: { line: Line }) {
   </div>;
 }
 
-export function Empty({ receipt = false }: { receipt?: boolean }) {
+export function Empty() {
   return <main className="inner store empty">
-    <h1>{receipt ? "No sample receipt yet" : "Your cart is empty"}</h1>
-    <p>{receipt ? "Complete a sample checkout in this tab to see your receipt." : "Choose a tea to start your sample order."}</p>
+    <h1>Your cart is empty</h1>
+    <p>Choose a tea to start your list.</p>
     <Link href="/shop" className="button">Browse teas</Link>
   </main>;
 }
 
-export function OrderItems({ lines, editable = false }: { lines: Line[]; editable?: boolean }) {
+export function OrderItems({ lines }: { lines: Line[] }) {
   const { change } = useBasket();
   return <ul className="lines">
     {lines.map(line => <li key={line.id}>
@@ -55,15 +55,11 @@ export function OrderItems({ lines, editable = false }: { lines: Line[]; editabl
       <div>
         <strong>{line.name}</strong>
         <small>{line.grams} g · {money(line.price)} each</small>
-        {editable && <button type="button" className="remove" onClick={() => change(line.id, -line.quantity)}
-          aria-label={"Remove " + line.name + " from cart"}>Remove</button>}
+        <button type="button" className="remove" onClick={() => change(line.id, -line.quantity)}
+          aria-label={"Remove " + line.name + " from cart"}>Remove</button>
       </div>
-      {editable ? <Quantity line={line} /> : <span>× {line.quantity}</span>}
+      <Quantity line={line} />
       <strong>{money(line.quantity * line.price)}</strong>
     </li>)}
   </ul>;
-}
-
-export function Total({ lines, label = "Total" }: { lines: Line[]; label?: string }) {
-  return <div className="total" aria-live="polite">{label}<strong>{money(total(lines))}</strong></div>;
 }
