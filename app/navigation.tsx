@@ -101,11 +101,14 @@ export default function Navigation() {
             onClick={() => setOpen(false)}>{title}</a>
         ))}
         <Link className="menu-cart" href="/cart" onClick={() => setOpen(false)}>Cart ({count})</Link>
+        <a className="menu-visit" href="https://www.kryvazent.com/" target="_blank" rel="noopener noreferrer"
+          onClick={() => setOpen(false)}>Visit Kryvazent <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
     <Link href="/cart" className="cart-link" data-floating={count > 0 && path !== "/cart" && !open} aria-current={path === "/cart" ? "page" : undefined}
       aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}>
-      <ShoppingBag size={20} strokeWidth={1.75} /> Cart
+      <ShoppingBag size={20} strokeWidth={1.75} /> <span className="cart-label">Cart</span>
+      <i key={count} className="cart-ripple" aria-hidden="true" />
       <span ref={badge} aria-live="polite" data-empty={!count}>{count}</span>
     </Link>
     </div>
