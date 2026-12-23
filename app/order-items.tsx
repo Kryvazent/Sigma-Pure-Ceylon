@@ -7,7 +7,7 @@ import { useRef, useState } from "react";
 import { useBasket } from "./basket";
 import { type Line, money } from "./catalogue";
 
-export function Quantity({ line }: { line: Line }) {
+export function Quantity({ line, inCart = false }: { line: Line; inCart?: boolean }) {
   const { change, ready } = useBasket();
   const increase = useRef<HTMLButtonElement>(null);
   const [interactive, setInteractive] = useState(false);
@@ -16,13 +16,13 @@ export function Quantity({ line }: { line: Line }) {
   return <div className={quantity ? "quantity" : "quantity empty-control"} role="group" aria-label={name}
     data-interactive={interactive}>
     {quantity > 0 && <>
-      <button type="button" aria-label={(last ? "Remove " : "Decrease ") + name}
+      <button type="button" disabled={inCart && last} aria-label={(last && !inCart ? "Remove " : "Decrease ") + name}
         onClick={() => {
           if (last) increase.current?.focus({ preventScroll: true });
           if (last) setInteractive(true);
           change(id, -1);
         }}>
-        {last ? <Trash2 size={16} /> : <Minus size={16} />}
+        {last && !inCart ? <Trash2 size={16} /> : <Minus size={16} />}
       </button>
       <output aria-label={name + " quantity"}>{quantity}</output>
     </>}
@@ -56,9 +56,9 @@ export function OrderItems({ lines }: { lines: Line[] }) {
         <strong>{line.name}</strong>
         <small>{line.grams} g · {money(line.price)} each</small>
         <button type="button" className="remove" onClick={() => change(line.id, -line.quantity)}
-          aria-label={"Remove " + line.name + " from cart"}>Remove</button>
+          aria-label={"Remove " + line.name + " from cart"}><Trash2 size={16} /> Remove</button>
       </div>
-      <Quantity line={line} />
+      <Quantity line={line} inCart />
       <strong>{money(line.quantity * line.price)}</strong>
     </li>)}
   </ul>;

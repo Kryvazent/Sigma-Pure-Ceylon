@@ -100,9 +100,10 @@ export default function Navigation() {
             aria-current={(path === "/" ? (active === "products" ? "shop" : active) === id : path === "/" + id) ? "location" : undefined}
             onClick={() => setOpen(false)}>{title}</a>
         ))}
+        <Link className="menu-cart" href="/cart" onClick={() => setOpen(false)}>Cart ({count})</Link>
       </div>
     </nav>
-    <Link href="/cart" className="cart-link" aria-current={path === "/cart" ? "page" : undefined}
+    <Link href="/cart" className="cart-link" data-floating={count > 0 && path !== "/cart" && !open} aria-current={path === "/cart" ? "page" : undefined}
       aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}>
       <ShoppingBag size={20} strokeWidth={1.75} /> Cart
       <span ref={badge} aria-live="polite" data-empty={!count}>{count}</span>

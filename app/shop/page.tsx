@@ -18,7 +18,10 @@ export default function Shop() {
     <p>Sample range and prices. Confirm availability and delivery on WhatsApp.</p>
     <div className="filters" role="group" aria-label="Tea category">
       {categories.map(label => <button key={label} aria-pressed={category === label}
-        onClick={() => setCategory(label)}>{label}</button>)}
+        onClick={event => {
+          setCategory(label);
+          event.currentTarget.closest("main")?.scrollIntoView({ behavior: "instant" });
+        }}>{label}</button>)}
     </div>
     <div className="catalogue">
       {selection.map(tea => {
