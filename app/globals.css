@@ -415,7 +415,7 @@ dl div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; }
     #home .hero { padding-top: .75rem; }
     .hero .inner { grid-template-rows: auto minmax(7rem, 1fr) auto; gap: .375rem; }
     .hero h1 { font-size: min(17.8vw, 8.4svh); }
-    .hero .inner::before { background-size: min(100vw, 54svh) auto; background-position: center 55%; mask-image: linear-gradient(transparent 12%, black 34%, black 77%, transparent 95%), linear-gradient(90deg, transparent, black 15%, black 85%, transparent); mask-composite: intersect; width: min(100vw, 54svh); }
+    .hero .inner::before { background-size: min(100vw, 54svh) auto; background-position: center 55%; mask-image: linear-gradient(transparent 12%, black 34%, black 77%, transparent 95%); width: min(100vw, 54svh); }
   }
   @media (max-height: 620px) {
     .hero .inner { grid-template-rows: auto minmax(5rem, 1fr) auto; }
