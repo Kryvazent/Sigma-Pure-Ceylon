@@ -397,13 +397,16 @@ dl div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; }
   body:has(#home) header { background: #fcfaf6; }
   #home .hero { overflow: clip; padding-block: 6svh calc(1rem + env(safe-area-inset-bottom)); background: #fcfaf6; }
   .hero .inner { isolation: isolate; width: min(90%, 30rem); grid-template-rows: auto minmax(10rem, 1fr) auto; gap: .6rem; }
-  .hero h1 { position: relative; color: #05432a; font-size: min(17.8vw, 9svh, 5.8rem); line-height: .98; letter-spacing: -.065em; font-weight: 750; padding-bottom: .34em; }
-  .hero .pure { display: block; font-size: .63em; letter-spacing: -.05em; padding-left: 5%; text-align: left; }
+  .hero h1 { position: relative; color: #05432a; font-size: min(17.8vw, 9svh, 5.8rem); line-height: 1.08; letter-spacing: -.065em; font-weight: 750; padding-bottom: .34em; }
+  .hero h1 { width: fit-content; margin-inline: auto; top: min(2svh, 1rem); }
+  /* Keep the image row at its original height as the four title lines spread out. */
+  .hero h1 { margin-bottom: -.328em; }
+  .hero .pure { display: block; font-size: .63em; letter-spacing: -.05em; padding-left: 2%; text-align: left; }
   .hero .title-line-one { text-align: center; }
   .hero h1 .title-line-two { font-size: .55em; text-align: center; letter-spacing: -.045em; margin-block: .16em; }
   .title-line-two span { font-size: .74em; }
   .hero h1 .title-line-three { color: #087328; text-align: center; font-size: 1.1em; }
-  .hero .sprig { position: absolute; top: 0; left: calc(5% + 1.25em); width: .57em; rotate: 20deg; }
+  .hero .sprig { position: absolute; top: 0; left: calc(2% + 1.25em); width: .57em; rotate: 20deg; }
   .title-line-three::after { content: ""; position: absolute; bottom: 0; left: 23%; width: 54%; height: .22em; border-top: .055em solid #369721; border-radius: 50%; rotate: -2deg; }
   #home .hero p { display: none; }
   .hero p span { color: #075c29; font-weight: 750; }
@@ -418,7 +421,7 @@ dl div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; }
     #home .hero { padding-top: .75rem; }
     .hero .inner { grid-template-rows: auto minmax(7rem, 1fr) auto; gap: .375rem; }
     .hero h1 { font-size: min(17.8vw, 8.4svh); }
-    .hero .inner::before { background-size: min(100vw, 54svh) auto; background-position: center 55%; mask-image: linear-gradient(transparent 12%, black 34%, black 77%, transparent 95%); width: min(100vw, 54svh); }
+    .hero .inner::before { background-position: center 59%; mask-image: linear-gradient(transparent 8%, black 27%, black 82%, transparent 97%); }
   }
   @media (max-height: 620px) {
     .hero .inner { grid-template-rows: auto minmax(5rem, 1fr) auto; }
@@ -530,12 +533,14 @@ dl div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; }
     transform-origin: left;
   }
   #home .hero p { --arrival: 475ms; }
-  #home .hero .cup, #home .hero .inner::before,
+  #home .hero .cup,
   .home-enter:is(img, .tip, .social-links a) {
     animation-name: tea-unfold;
     animation-duration: 650ms;
   }
   #home .hero .cup, #home .hero .inner::before { --arrival: 525ms; }
+  #home .hero .inner::before { animation-name: tea-fade; }
+  @keyframes tea-fade { from { opacity: 0; } }
   #home .hero .actions a { --arrival: 625ms; }
   #home .hero .actions .text-link { --arrival: 715ms; }
   .home-enter:focus-within, #home .hero .actions a:focus { animation: none; }
