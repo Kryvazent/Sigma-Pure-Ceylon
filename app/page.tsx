@@ -32,7 +32,7 @@ function Hero() {
     <section className="hero" aria-labelledby="title">
       <div className="inner split">
         <div>
-        <h1 id="title">Pure Ceylon tea<br />from Sri Lanka’s<br /><span>highlands</span>
+        <h1 id="title">Pure Ceylon tea <br />from Sri Lanka’s <br /><span>highlands</span>
           <svg className="sprig" viewBox="0 0 64 70" aria-hidden="true">
             <path d="M13 68Q26 36 50 19M23 48Q22 35 16 26M20 55Q27 48 39 49" fill="none" stroke="currentColor" strokeWidth="2"/>
             <path fill="currentColor" d="M21 43Q6 35 10 3Q32 19 23 41Q20 21 13 9Q20 27 21 43M32 35Q34 17 59 12Q48 31 34 36L53 17Z M24 52Q36 32 64 49Q47 59 26 53Q42 48 58 49Q44 45 24 52"/>

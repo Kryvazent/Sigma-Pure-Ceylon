@@ -361,6 +361,44 @@ dl div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; }
   .product dl div { padding-block: .25rem; }
 }
 @media (max-width: 600px) {
+  .cart-link[data-floating="true"] {
+    background: var(--leaf);
+    color: white;
+    box-shadow: 0 3px 12px #103f2c33;
+  }
+  .cart-link[data-floating="true"] svg { filter: none; }
+  .cart-link[data-floating="true"] span[data-empty] {
+    background: white;
+    color: var(--forest);
+    box-shadow: 0 0 0 1px var(--leaf);
+  }
+  main p:not(.eyebrow, .price) { line-height: 1.65; }
+  .story p + p { margin-top: .375rem; }
+  #home .hero { overflow: clip; padding-bottom: calc(.75rem + env(safe-area-inset-bottom)); }
+  .hero .inner { isolation: isolate; width: min(90%, 30rem); grid-template-rows: auto auto minmax(4rem, 1fr) auto; }
+  .hero h1 { font-size: clamp(2.75rem, min(16vw, 8.4svh), 5rem); line-height: 1.02; letter-spacing: -.06em; text-wrap: balance; }
+  .hero h1 br:first-of-type { display: none; }
+  .hero h1 span { font-size: 1.05em; }
+  #home .hero p { font-size: 1rem; max-width: none; line-height: 1.55; color: var(--forest); text-wrap: pretty; }
+  .hero .cup {
+    grid-area: 1 / 1 / 5 / 2;
+    z-index: -1;
+    inset: auto auto 4rem;
+    width: 128%;
+    max-width: none;
+    height: calc(100% - 4rem);
+    max-height: 67svh;
+    object-position: center bottom;
+    filter: blur(1.5px);
+    mask-image: linear-gradient(transparent, #0002 28%, #0004 52%, #000d 72%, transparent 99%);
+  }
+  @media (max-height: 690px) {
+    .hero .cup { mask-image: linear-gradient(transparent, #0003 60%, #000b 82%, transparent); }
+  }
+  @media (max-height: 625px) {
+    .hero .inner { grid-template-rows: auto auto minmax(2rem, 1fr) auto; }
+  }
+  .hero .actions { padding-top: .5rem; }
   #home #contact { background-size: 105% 100%; background-position: left center; }
   .social-links { grid-template-columns: 1fr; gap: 1.5rem; }
   .social-links a { grid-template-columns: 72px 1fr; justify-items: start; column-gap: 1.25rem; row-gap: .25rem; align-items: center; }
