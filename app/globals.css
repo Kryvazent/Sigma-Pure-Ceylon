@@ -430,6 +430,10 @@ dl div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; }
     .hero .actions { gap: .25rem; }
   }
   .hero .actions { grid-row: 3; justify-items: center; }
+  @media (min-height: 741px) and (max-width: 760px) {
+    #home .hero { padding-block: 5svh calc(3svh + env(safe-area-inset-bottom)); }
+    #home .hero .actions { margin-top: 1.5svh; }
+  }
   body:has(.cart-link[data-floating="true"]) .hero .actions { padding-right: 4rem; }
   body:has(.cart-link[data-floating="true"]) .hero .button { width: 100%; }
   .hero .button { background: #086331; border-radius: 3rem; width: 76%; font-size: 1.1rem; }
