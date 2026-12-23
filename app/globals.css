@@ -108,9 +108,12 @@ dl div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; }
 .tip p { margin-top: .5rem; }
 #home #contact {
   min-height: calc(100svh - var(--nav-height) - var(--footer-height));
-  background: #0b3f2d url("/contact-bg-v2.png") center / cover no-repeat;
-  color: var(--forest);
+  background:
+    linear-gradient(#02271933, #022719a6 var(--shade-start, 46%), #022719a6 78%, #02271940),
+    #0b3f2d url("/contact-bg-v2.png") center / cover no-repeat;
+  color: white;
 }
+#contact a:focus-visible { outline: 2px solid white; outline-offset: 5px; }
 .social-layout { grid-template-columns: 1fr 1.8fr; }
 .social-intro p { color: inherit; margin-block: 1rem; }
 .social-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
@@ -191,7 +194,7 @@ dl div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; }
 .summary .button { padding-inline: .75rem; }
 
 @media (max-width: 1160px) {
-  #home #contact { background-size: 150% 112%; background-position: 72% top; }
+  #home #contact { --shade-start: 12%; background-position: center, 58% center; }
   .social-layout { grid-template-columns: 1fr; gap: 3rem; text-align: center; }
 }
 @media (max-width: 920px) {
@@ -428,7 +431,7 @@ dl div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; }
   body:has(.cart-link[data-floating="true"]) .hero .button { width: 100%; }
   .hero .button { background: #086331; border-radius: 3rem; width: 76%; font-size: 1.1rem; }
   .hero .text-link { display: none; }
-  #home #contact { background-size: 105% 100%; background-position: left center; }
+  #home #contact { background-position: center, 68% center; }
   .social-links { grid-template-columns: 1fr; gap: 1.5rem; }
   .social-links a { grid-template-columns: 72px 1fr; justify-items: start; column-gap: 1.25rem; row-gap: .25rem; align-items: center; }
   .social-links img { grid-row: span 2; }
