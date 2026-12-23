@@ -22,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Link href="/shop">Shop tea</Link>
           <Link href="/#guide">Tea guide</Link>
           <Link href="/#contact">Contact</Link>
+          <a href="https://www.kryvazent.com/">Developed by <strong>Kryvazent</strong></a>
         </div>
       </footer>
     </BasketProvider>
