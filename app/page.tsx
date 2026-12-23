@@ -151,7 +151,7 @@ function Contact() {
             <a key={channel.name} href={channel.href} target="_blank" rel="noopener noreferrer">
               <Image src={channel.image} alt="" sizes="112px" />
               <strong><i className={`platform-icon ${channel.name.toLowerCase()}`}>{channel.icon}</i>{channel.name}</strong>
-              <span>{channel.action} <span aria-hidden="true">↗</span></span>
+              <span>{channel.action}</span>
             </a>
           ))}
         </div>

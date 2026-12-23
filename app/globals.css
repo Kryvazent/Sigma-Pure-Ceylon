@@ -64,7 +64,7 @@ footer { background: var(--sage); color: var(--muted); font-size: .875rem; }
 footer .inner { min-height: var(--footer-height); flex-wrap: wrap; padding-block: 1rem; gap: .5rem 1.5rem; }
 footer span { margin-right: auto; }
 footer a strong { color: #c5212b; }
-.menu-visit, .cart-ripple { display: none; }
+.cart-ripple { display: none; }
 
 /* Home */
 #home > section { min-height: calc(100svh - var(--nav-height)); display: grid; align-items: center; padding-block: clamp(2rem, 5vw, 5rem); }
@@ -122,6 +122,10 @@ dl div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; }
 .social-links strong { display: flex; align-items: center; gap: .5rem; }
 .platform-icon svg { width: 20px; height: 20px; }
 .social-links a > span { font-size: .875rem; }
+@media (width > 600px) {
+  .social-links strong { position: relative; }
+  .social-links .platform-icon { position: absolute; right: calc(100% + .5rem); }
+}
 
 /* Shop and enquiry */
 .store { padding-block: clamp(2rem, 5vw, 4rem); min-height: calc(100svh - var(--nav-height) - var(--footer-height)); }
@@ -204,7 +208,6 @@ dl div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; }
   nav { order: 1; }
   nav button { display: grid; }
   .menu-cart { display: block; }
-  #links .menu-visit { display: flex; justify-content: space-between; margin-top: .5rem; border-top: 1px solid var(--line); color: #c5212b; }
   @media (prefers-reduced-motion: no-preference) {
     .cart-link[data-floating="true"] .cart-ripple {
       display: block; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;

@@ -127,8 +127,6 @@ export default function Navigation() {
             onClick={() => setOpen(false)}>{title}</a>
         ))}
         <Link className="menu-cart" href="/cart" onClick={() => setOpen(false)}>Cart ({count})</Link>
-        <a className="menu-visit" href="https://www.kryvazent.com/" target="_blank" rel="noopener noreferrer"
-          onClick={() => setOpen(false)}>Visit Kryvazent <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
     <Link href="/cart" className="cart-link" data-floating={count > 0 && path !== "/cart" && !open} aria-current={path === "/cart" ? "page" : undefined}
