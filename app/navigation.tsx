@@ -64,17 +64,43 @@ export default function Navigation() {
   }, [path]);
 
   useEffect(() => {
+    const home = document.getElementById("home");
+    if (!home || !window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const items = Array.from(home.querySelectorAll<HTMLElement>([
+      ".eyebrow", "h2", ".featured img", ".thumbnails label",
+      ".product h3", ".product article p", ".product dl > div", ".product .actions a",
+      ".story img", ".story p", ".story strong", ".tips img", ".tip",
+      ".social-intro p", ".social-links a",
+    ].join(", ")));
+    items.push(...document.querySelectorAll<HTMLElement>("footer .inner > *"));
+
+    // Space out arrivals even when scrolling produces several small observer batches.
+    let nextStart = 0;
     const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("revealed");
-        observer.unobserve(entry.target);
+      const now = performance.now();
+      const incoming = entries.filter(entry => {
+        if (entry.isIntersecting) return true;
+        entry.target.classList.remove("home-enter");
+        return false;
+      });
+      const gap = Math.min(90, 600 / Math.max(1, incoming.length));
+      nextStart = Math.max(now, Math.min(nextStart, now + gap));
+      for (const entry of incoming) {
+        const item = entry.target as HTMLElement;
+        item.style.setProperty("--arrival", (nextStart - now) + "ms");
+        item.classList.add("home-enter");
+        nextStart += gap;
       }
-    });
-    document.querySelectorAll(
-      ".collection h2, .gallery, .product article, .story > *, .guide h2, .tips img, .tip, .social-intro, .social-links a"
-    ).forEach(item => observer.observe(item));
-    return () => observer.disconnect();
+    }, { rootMargin: "24px 0px" });
+    items.forEach(item => observer.observe(item));
+    return () => {
+      observer.disconnect();
+      items.forEach(item => {
+        item.classList.remove("home-enter");
+        item.style.removeProperty("--arrival");
+      });
+    };
   }, [path]);
 
   return (

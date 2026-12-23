@@ -108,7 +108,7 @@ dl div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; }
 .tip p { margin-top: .5rem; }
 #home #contact {
   min-height: calc(100svh - var(--nav-height) - var(--footer-height));
-  background: #d8f8e9 url("/contact-glass.webp") 65% center / 116% 100% no-repeat;
+  background: #0b3f2d url("/contact-bg-v2.png") center / cover no-repeat;
   color: var(--forest);
 }
 .social-layout { grid-template-columns: 1fr 1.8fr; }
@@ -509,7 +509,41 @@ dl div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; }
   }
   .button .lucide-arrow-right { transition: translate 300ms var(--settle); }
   .button:is(:hover, :focus-visible) .lucide-arrow-right { translate: 4px 0; }
-  .hero .inner, .revealed, .catalogue article, .featured img, .product article > div { animation: enter .35s ease-out backwards; }
+  .home-enter, #home .hero :is(.pure, .ceylon, .title-line-two, .highlands, .sprig, p, .actions a, .cup),
+  #home .hero .inner::before, #home .title-line-three::after {
+    animation: tea-arrival 530ms var(--entrance) var(--arrival, 0ms) backwards;
+  }
+  #home .hero :is(.pure, .ceylon, .highlands) { display: inline-block; }
+  @media (max-width: 600px) {
+    #home .hero .pure { display: block; }
+  }
+  #home .hero .sprig { --arrival: 75ms; }
+  #home .hero .ceylon { --arrival: 125ms; }
+  #home .hero .title-line-two { --arrival: 225ms; }
+  #home .hero .highlands { --arrival: 325ms; }
+  #home .title-line-three::after {
+    --arrival: 425ms;
+    animation-name: tea-draw;
+    transform-origin: left;
+  }
+  #home .hero p { --arrival: 475ms; }
+  #home .hero .cup, #home .hero .inner::before,
+  .home-enter:is(img, .tip, .social-links a) {
+    animation-name: tea-unfold;
+    animation-duration: 650ms;
+  }
+  #home .hero .cup, #home .hero .inner::before { --arrival: 525ms; }
+  #home .hero .actions a { --arrival: 625ms; }
+  #home .hero .actions .text-link { --arrival: 715ms; }
+  .home-enter:focus-within, #home .hero .actions a:focus { animation: none; }
+  @keyframes tea-arrival {
+    from { opacity: 0; transform: translateY(20px) rotateX(-12deg); }
+  }
+  @keyframes tea-unfold {
+    from { opacity: 0; transform: scale(.94) translateY(12px); }
+  }
+  @keyframes tea-draw { from { transform: scaleX(0); } }
+  .catalogue article { animation: enter .35s ease-out backwards; }
   @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
 }
 @media (prefers-reduced-motion: reduce) {
