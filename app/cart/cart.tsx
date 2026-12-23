@@ -19,7 +19,13 @@ function enquiry(lines: Line[]) {
 
 export default function Cart({ phone }: { phone: string }) {
   const { ready, lines } = useBasket();
-  if (!ready) return <main className="inner store">Loading cart…</main>;
+  if (!ready) return <main className="inner store" aria-busy="true" aria-label="Loading cart">
+    <h1>Your cart</h1>
+    <div className="cart-grid skeleton" aria-hidden="true">
+      <div><div /><div /></div>
+      <aside />
+    </div>
+  </main>;
   if (!lines.length) return <Empty />;
   return <main className="inner store">
     <h1>Your cart</h1>
@@ -34,7 +40,7 @@ export default function Cart({ phone }: { phone: string }) {
         <p>{phone
           ? "Send your list to Sigma on WhatsApp to confirm prices, availability and delivery."
           : "Choose Sigma in WhatsApp and send your list to confirm prices, availability and delivery."}</p>
-        <a className="button" href={whatsappUrl(phone, enquiry(lines))}>
+        <a className="button" href={whatsappUrl(phone, enquiry(lines))} target="_blank" rel="noopener noreferrer">
           <WhatsAppIcon /> Continue to WhatsApp
         </a>
       </aside>
