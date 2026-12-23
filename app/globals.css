@@ -398,7 +398,7 @@ dl div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; }
   #home .hero { overflow: clip; padding-block: 6svh calc(1rem + env(safe-area-inset-bottom)); background: #fcfaf6; }
   .hero .inner { isolation: isolate; width: min(90%, 30rem); grid-template-rows: auto minmax(10rem, 1fr) auto; gap: .6rem; }
   .hero h1 { position: relative; color: #05432a; font-size: min(17.8vw, 9svh, 5.8rem); line-height: 1.08; letter-spacing: -.065em; font-weight: 750; padding-bottom: .34em; }
-  .hero h1 { width: fit-content; margin-inline: auto; top: min(2svh, 1rem); }
+  .hero h1 { width: fit-content; margin-inline: auto; top: min(4.5svh, 2.25rem); }
   /* Keep the image row at its original height as the four title lines spread out. */
   .hero h1 { margin-bottom: -.328em; }
   .hero .pure { display: block; font-size: .63em; letter-spacing: -.05em; padding-left: 2%; text-align: left; }
