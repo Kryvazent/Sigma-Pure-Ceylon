@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Leaf, Package } from "lucide-react";
-import pack from "../public/golden-black.webp";
+import pack from "../public/teas/bp1.jpg";
 import leaves from "../public/loose-leaf.webp";
 
 const views = [

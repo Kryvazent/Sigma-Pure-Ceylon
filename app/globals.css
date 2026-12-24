@@ -87,6 +87,7 @@ footer a strong { color: #c5212b; }
 .thumbnails img, .featured img { width: 100%; height: 4rem; object-fit: contain; mix-blend-mode: multiply; }
 .featured { background: var(--sage); border-radius: 48% 48% 24px 24px; padding: 2rem; }
 .featured img { height: clamp(16rem, 42svh, 26rem); }
+#product-view-0 { width: auto; max-width: 100%; margin-inline: auto; border-radius: 1rem; mix-blend-mode: normal; }
 .featured img, #product-details-0, #product-details-1 { display: none; }
 .product:has(input[aria-controls~="product-view-0"]:checked) :is(#product-view-0, #product-details-0),
 .product:has(input[aria-controls~="product-view-1"]:checked) :is(#product-view-1, #product-details-1) { display: block; }
@@ -152,9 +153,39 @@ dl div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; }
   border-radius: 24px;
   gap: 1rem;
 }
-.tea-image { background: var(--sage); border-radius: var(--radius); display: grid; place-items: center; aspect-ratio: 1.2; }
-.tea-image img { width: 70%; border-radius: 50%; mix-blend-mode: multiply; }
+.tea-image { position: relative; overflow: hidden; background: var(--sage); border-radius: var(--radius); aspect-ratio: 4 / 5; width: 100%; }
+.tea-image img { object-fit: cover; }
+.tea-image[data-tea="welfare"] img { object-fit: contain; }
+/* Frame the original photo above the WhatsApp listing in the supplied screenshot. */
+.tea-image[data-tea="sinharaja"] img { object-position: top; transform-origin: top; transform: scale(1.27); }
 .catalogue h2 { margin: .25rem 0 .5rem; }
+.tea-details select {
+  min-height: 44px; min-width: 6rem; padding-inline: .75rem;
+  font: inherit; font-weight: 600; color: var(--forest); cursor: pointer;
+  background: var(--sage); border: 1px solid #a7c6b6; border-radius: .75rem;
+  scroll-margin-top: calc(var(--nav-height) + 5rem);
+}
+.buy strong { font-size: .9375rem; }
+.catalogue:has(.cart-weights) { align-items: start; }
+.cart-weights {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .375rem;
+  color: var(--forest);
+  font-size: .8125rem;
+  font-weight: 600;
+}
+.cart-weights button {
+  min-height: 36px;
+  padding-inline: .625rem;
+  border-radius: 2rem;
+  background: var(--sage);
+  font: inherit;
+  color: inherit;
+}
+.cart-weights button[aria-pressed="true"] { background: var(--forest); color: white; }
 .catalogue p, .summary p { font-size: .9375rem; }
 .buy { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line); justify-content: space-between; flex-wrap: wrap; }
 .quantity { background: var(--sage); color: var(--forest); box-shadow: inset 0 0 0 1px #bed4c6; gap: 0; width: 128px; justify-content: space-between; border-radius: var(--radius); font-size: .875rem; font-weight: 600; }
@@ -167,6 +198,24 @@ dl div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; }
 .add-face { display: grid; place-items: center; pointer-events: none; }
 .add-face span { display: none; }
 .buy .quantity { position: relative; container-type: inline-size; height: 44px; }
+@media (width > 600px) {
+  .catalogue article {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr 44px auto;
+    gap: .625rem .375rem;
+    padding: .75rem;
+    border-radius: 18px;
+    align-items: center;
+  }
+  .catalogue .tea-image { grid-column: 1 / -1; aspect-ratio: 1; }
+  .catalogue [data-tea="welfare"] img { object-fit: cover; }
+  .catalogue [data-tea="sinharaja"] img { object-position: center 18%; }
+  .tea-details, .buy { display: contents; }
+  .catalogue h2 { grid-column: 1 / -1; margin: .125rem 0 0; font-size: 1.125rem; }
+  .tea-details select { justify-self: start; }
+  .buy .quantity { grid-column: 1 / -1; width: 100%; }
+}
 .buy .quantity output { flex: 1; }
 .buy .quantity .increase:last-child { position: relative; background: transparent; }
 .buy .add-face { position: absolute; right: 0; height: 100%; width: 44px; overflow: hidden; background: var(--leaf); border-radius: inherit; }
@@ -188,7 +237,7 @@ dl div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; }
 .lines li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto auto; align-items: center; gap: 1rem; border-top: 1px solid var(--line); padding-block: 1.25rem; }
 .lines li:last-child { border-bottom: 1px solid var(--line); }
 .lines li > strong { min-width: 9ch; text-align: right; }
-.lines img { border-radius: 50%; }
+.lines .tea-image { border-radius: .5rem; }
 .lines small { display: block; }
 .remove { display: inline-flex; align-items: center; gap: .375rem; min-height: 44px; font-size: .875rem; color: #943c31; }
 .remove:hover { text-decoration: underline; }
@@ -461,8 +510,6 @@ dl div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; }
   }
   .catalogue h2 { font-size: 1.1875rem; }
   .catalogue p { font-size: .875rem; line-height: 1.5; }
-  .tea-image { aspect-ratio: 1; }
-  .tea-image img { width: 90%; }
   .buy { grid-column: 1 / -1; }
   .filters { gap: .25rem; margin: 1.75rem 0; justify-content: space-between; }
   .filters button { padding-inline: clamp(.25rem, 1.7vw, .625rem); font-size: .875rem; }

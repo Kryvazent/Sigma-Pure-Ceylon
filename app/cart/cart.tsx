@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { money, total, type Line } from "../catalogue";
+import { money, packSize, total, type Line } from "../catalogue";
 import { WhatsAppIcon, whatsappUrl } from "../whatsapp";
 import { useBasket } from "../basket";
 import { Empty, OrderItems } from "../order-items";
@@ -10,7 +10,7 @@ function enquiry(lines: Line[]) {
   return [
     "Hello Sigma! I'd like to order these teas:",
     "",
-    ...lines.map(line => `• ${line.quantity} × ${line.name} (${line.grams} g) — ${money(line.quantity * line.price)}`),
+    ...lines.map(line => `• ${line.quantity} × ${line.name} (${packSize(line)}) — ${money(line.quantity * line.price)}${line.estimated ? " (estimated)" : ""}`),
     "",
     `Estimated subtotal: ${money(total(lines))}`,
     "Could you confirm availability, final prices and delivery charges?",

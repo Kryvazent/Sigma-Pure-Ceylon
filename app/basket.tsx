@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { teas, type Line } from "./catalogue";
+import { packs, type Line } from "./catalogue";
 
 type Quantities = Record<string, number>;
 const key = "sigma.cart.v1";
@@ -22,7 +22,7 @@ function readBasket() {
   const result: Quantities = {};
   try {
     const data = JSON.parse(localStorage.getItem(key) || "{}");
-    for (const { id } of teas) {
+    for (const { id } of packs) {
       const quantity = data?.[id];
       if (Number.isSafeInteger(quantity) && quantity > 0 && quantity <= 99) result[id] = quantity;
     }
@@ -55,7 +55,7 @@ export function BasketProvider({ children }: { children: ReactNode }) {
     save(next);
   }
 
-  const lines = teas.filter(tea => items?.[tea.id]).map(tea => ({ ...tea, quantity: items![tea.id] }));
+  const lines = packs.filter(pack => items?.[pack.id]).map(pack => ({ ...pack, quantity: items![pack.id] }));
   const count = lines.reduce((sum, line) => sum + line.quantity, 0);
   return <Basket.Provider value={{ ready: !!items, lines, count, change }}>
     {children}

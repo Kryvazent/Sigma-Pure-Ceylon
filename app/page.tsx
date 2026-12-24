@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { money, teas } from "./catalogue";
+import { money, packSize, teas } from "./catalogue";
 import highlands from "../public/highlands.webp";
 import cup from "../public/ceylon-cup.webp";
 import ritual from "../public/daily-ritual.webp";
@@ -11,7 +11,8 @@ import Gallery from "./gallery";
 import { phone } from "./contact";
 import { WhatsAppIcon, whatsappUrl } from "./whatsapp";
 
-const order = "Hello Sigma! I'd like to order Golden Black Tea (BP1, 400g). Could you confirm availability and delivery?";
+const featured = teas.find(tea => tea.id === "bp1")!;
+const order = `Hello Sigma! I'd like to order ${featured.name} (${packSize(featured)}). Could you confirm availability and delivery?`;
 const inquiry = "Hello Sigma! I'd like to know more about your Pure Ceylon Tea.";
 
 function WhatsApp({ children, message = inquiry, className = "" }: {
@@ -62,8 +63,8 @@ function Collection() {
           <Gallery />
           <article>
             <div id="product-details-0">
-              <h3>SIGMA Golden Black Tea <span>BP1 · 400g</span></h3>
-              <p>A bold, full-bodied breakfast tea.</p>
+              <h3>SIGMA Golden Black Tea <span>BP1 · {packSize(featured)}</span></h3>
+              <p>Photo shows the 400 g pouch.</p>
               <dl>
                 <div><dt>Aroma</dt><dd>Malty with a hint of honey</dd></div>
                 <div><dt>Strength</dt><dd>Strong</dd></div>
@@ -79,7 +80,7 @@ function Collection() {
                 <div><dt>Steep</dt><dd>3–5 minutes, then strain</dd></div>
               </dl>
             </div>
-            <p className="price"><strong>{money(teas[0].price)}</strong> <span>per 400 g pack</span></p>
+            <p className="price"><strong>{money(featured.price)}</strong> <span>per {packSize(featured)} pack</span></p>
             <div className="actions">
               <Link className="button" href="/shop">Shop all teas <ArrowRight size={18} /></Link>
               <WhatsApp message={order}>{phone ? "Order on WhatsApp" : "Share on WhatsApp"}</WhatsApp>

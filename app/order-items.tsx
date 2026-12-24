@@ -5,13 +5,14 @@ import Image from "next/image";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { useBasket } from "./basket";
-import { type Line, money } from "./catalogue";
+import { type Line, money, packSize } from "./catalogue";
 
 export function Quantity({ line, inCart = false }: { line: Line; inCart?: boolean }) {
   const { change, ready } = useBasket();
   const increase = useRef<HTMLButtonElement>(null);
   const [interactive, setInteractive] = useState(false);
-  const { quantity, name, id } = line;
+  const { quantity, id } = line;
+  const name = line.name + " " + packSize(line);
   const last = quantity === 1;
   return <div className={quantity ? "quantity" : "quantity empty-control"} role="group" aria-label={name}
     data-interactive={interactive}>
@@ -51,12 +52,14 @@ export function OrderItems({ lines }: { lines: Line[] }) {
   const { change } = useBasket();
   return <ul className="lines">
     {lines.map(line => <li key={line.id}>
-      <Image src={"/teas/" + line.id + ".webp"} alt="" width={76} height={76} unoptimized />
+      <div className="tea-image" data-tea={line.productId}>
+        <Image src={"/teas/" + line.productId + ".jpg"} alt="" fill sizes="64px" />
+      </div>
       <div>
         <strong>{line.name}</strong>
-        <small>{line.grams} g · {money(line.price)} each</small>
+        <small>{packSize(line)} · {line.estimated && "Est. "}{money(line.price)} each</small>
         <button type="button" className="remove" onClick={() => change(line.id, -line.quantity)}
-          aria-label={"Remove " + line.name + " from cart"}><Trash2 size={16} /> Remove</button>
+          aria-label={"Remove " + line.name + " " + packSize(line) + " from cart"}><Trash2 size={16} /> Remove</button>
       </div>
       <Quantity line={line} inCart />
       <strong>{money(line.quantity * line.price)}</strong>
