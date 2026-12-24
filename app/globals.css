@@ -234,9 +234,38 @@ dl div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; }
 .cart-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 4vw; align-items: start; margin-top: 2rem; }
 .summary { display: grid; gap: 1.25rem; background: var(--sage); padding: clamp(1rem, 2vw, 2rem); border-radius: 20px; }
 .lines { list-style: none; padding: 0; }
-.lines li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto auto; align-items: center; gap: 1rem; border-top: 1px solid var(--line); padding-block: 1.25rem; }
-.lines li:last-child { border-bottom: 1px solid var(--line); }
-.lines li > strong { min-width: 9ch; text-align: right; }
+.lines .line-group {
+  display: block;
+  border: 1px solid #b1cdbb;
+  border-radius: 1rem;
+  padding: .75rem 1rem;
+  margin-block: 1rem;
+  background: #fbfdfb;
+}
+.line-group-heading { display: flex; align-items: center; gap: 1rem; padding-bottom: .75rem; }
+.line-group-heading .tea-image { width: 64px; flex: 0 0 64px; aspect-ratio: 1; }
+.line-group-heading > strong { font-size: 1.05rem; }
+.line-group-heading strong { display: block; }
+.line-group-heading small { display: block; margin-top: .2rem; color: var(--leaf); font-weight: 600; }
+.line-group > ul { list-style: none; padding: 0; container-type: inline-size; }
+.line-group li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(10ch, auto) auto;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  padding-block: .75rem;
+}
+.line-group li > strong { text-align: right; }
+.line-group .remove { justify-self: end; align-self: start; }
+@container (max-width: 32rem) {
+  .line-group li { grid-template-columns: 1fr auto; gap: .5rem; }
+  .line-group .remove { grid-area: 1 / 2; }
+}
+@container (max-width: 15rem) {
+  .line-group .quantity { grid-column: 1 / -1; }
+  .line-group li > strong { grid-column: 1 / -1; text-align: left; }
+}
 .lines .tea-image { border-radius: .5rem; }
 .lines small { display: block; }
 .remove { display: inline-flex; align-items: center; gap: .375rem; min-height: 44px; font-size: .875rem; color: #943c31; }
@@ -513,9 +542,6 @@ dl div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .5rem; }
   .buy { grid-column: 1 / -1; }
   .filters { gap: .25rem; margin: 1.75rem 0; justify-content: space-between; }
   .filters button { padding-inline: clamp(.25rem, 1.7vw, .625rem); font-size: .875rem; }
-  .lines li { grid-template-columns: 60px 1fr; gap: 1rem; padding-block: 1.5rem; }
-  .lines .quantity { grid-row: 2; grid-column: 1 / -1; justify-self: start; }
-  .lines li > strong { grid-area: 2 / 2; justify-self: end; }
   .lines small { margin-top: .25rem; }
   .cart-grid { margin-top: 1.5rem; gap: 1.5rem; }
   .summary { padding: 1.25rem; }

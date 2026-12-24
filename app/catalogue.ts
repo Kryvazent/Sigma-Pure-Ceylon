@@ -13,7 +13,7 @@ export const teas: Tea[] = [
   { id: "bp1", name: "Golden Black Tea BP1", category: "BP1", grams: 50, price: 140, note: "A bold, malty black tea." },
   { id: "sinharaja", name: "Sinharaja BOPF", category: "BOPF", grams: 400, price: 1080, note: "Sigma Golden Black Tea from Sinharaja." },
   { id: "highgrown", name: "Highgrown BOPF", category: "BOPF", grams: 400, price: 1200, note: "High-grown black tea from Thalawakale." },
-  { id: "welfare", name: "Welfare Pack", category: "Tea bags", bags: 100, price: 700, estimated: true, note: "Confirm the final pack price on WhatsApp." },
+  { id: "welfare", name: "Welfare Pack", category: "Tea bags", bags: 100, price: 760, estimated: true, note: "Confirm the final pack price on WhatsApp." },
 ];
 
 type Pack = Tea & { productId: string };

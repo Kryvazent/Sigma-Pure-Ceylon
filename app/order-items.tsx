@@ -50,19 +50,27 @@ export function Empty() {
 
 export function OrderItems({ lines }: { lines: Line[] }) {
   const { change } = useBasket();
+  const groups = Array.from(new Map(lines.map(line => [line.productId, lines.filter(item => item.productId === line.productId)])).values());
   return <ul className="lines">
-    {lines.map(line => <li key={line.id}>
-      <div className="tea-image" data-tea={line.productId}>
-        <Image src={"/teas/" + line.productId + ".jpg"} alt="" fill sizes="64px" />
+    {groups.map(group => <li className="line-group" key={group[0].productId}>
+      <div className="line-group-heading">
+        <div className="tea-image" data-tea={group[0].productId}>
+          <Image src={"/teas/" + group[0].productId + ".jpg"} alt="" fill sizes="64px" />
+        </div>
+        <div><strong>{group[0].name}</strong><small>Selected weights</small></div>
       </div>
-      <div>
-        <strong>{line.name}</strong>
-        <small>{packSize(line)} · {line.estimated && "Est. "}{money(line.price)} each</small>
-        <button type="button" className="remove" onClick={() => change(line.id, -line.quantity)}
-          aria-label={"Remove " + line.name + " " + packSize(line) + " from cart"}><Trash2 size={16} /> Remove</button>
-      </div>
-      <Quantity line={line} inCart />
-      <strong>{money(line.quantity * line.price)}</strong>
+      <ul>
+        {group.map(line => <li key={line.id}>
+          <div>
+            <strong>{packSize(line)}</strong>
+            <small>{line.estimated && "Est. "}{money(line.price)} each</small>
+          </div>
+          <Quantity line={line} inCart />
+          <strong>{money(line.quantity * line.price)}</strong>
+          <button type="button" className="remove" onClick={() => change(line.id, -line.quantity)}
+            aria-label={"Remove " + line.name + " " + packSize(line) + " from cart"}><Trash2 size={16} /> Remove</button>
+        </li>)}
+      </ul>
     </li>)}
   </ul>;
 }
